@@ -1,0 +1,18 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Kiln Atlas UI · Working clay</title><meta name="description" content="Six original material-led Web Components from a ceramic studio."><link rel="icon" href="./assets/mark.svg"><link rel="stylesheet" href="./gallery.css">
+<header class="mast"><a href="./">Kiln Atlas UI</a><a href="https://github.com/brajesh31-dev/kiln-atlas-ui">Source on GitHub</a></header>
+<main><section class="hero"><header><p class="overline">BRAJESH KUMAR / CERAMIC WORKSHOP</p><h1>Working <em>clay.</em></h1><p>Open the kiln, turn a stoneware vessel, or pull back a glaze shutter. Six controls inspired by the tools of a ceramic studio.</p><a href="#studio" class="cta">Enter the studio</a></header><img src="./assets/mark.svg" width="400" height="220" alt="An original cutaway of a brick kiln, glowing around a ridged clay vessel"></section>
+<section id="studio" aria-labelledby="st-title"><p class="overline">INTERACTIVE WORKING STUDIES</p><h2 id="st-title">The studio floor</h2><div class="grid">
+<article id="draft"><p class="overline">01 / FIRE</p><h3>Draft Gate</h3><p>The vent changes the heat profile across six layers of the chamber.</p><kiln-draft-gate value="28"></kiln-draft-gate><a href="?piece=draft#draft">Isolate Draft Gate</a></article>
+<article id="wheel"><p class="overline">02 / CLAY</p><h3>Throwing Wheel</h3><p>Faster spin carries the wheel markings and wet ridges past the same sightline.</p><kiln-throwing-wheel></kiln-throwing-wheel><a href="?piece=wheel#wheel">Isolate Throwing Wheel</a></article>
+<article id="slip"><p class="overline">03 / PIGMENT</p><h3>Slip Mixer</h3><p>The ratio changes the thickness of the two clay streams and the color in the basin.</p><kiln-slip-mixer></kiln-slip-mixer><a href="?piece=slip#slip">Isolate Slip Mixer</a></article>
+<article id="shelf"><p class="overline">04 / STOCK</p><h3>Biscuit Shelf</h3><p>The tray moves through five fixed positions on the metal stand.</p><kiln-biscuit-shelf></kiln-biscuit-shelf><a href="?piece=shelf#shelf">Isolate Biscuit Shelf</a></article>
+<article id="glaze"><p class="overline">05 / SAMPLE</p><h3>Glaze Reveal</h3><p>Two shades slide clear to uncover the patterned oxide tile underneath.</p><kiln-glaze-reveal></kiln-glaze-reveal><a href="?piece=glaze#glaze">Isolate Glaze Reveal</a></article>
+<article id="cool"><p class="overline">06 / AFTERFIRE</p><h3>Cooling Rack</h3><p>Stepped cooling fades the heat from separate clay pieces at different rates.</p><kiln-cooling-rack></kiln-cooling-rack><a href="?piece=cool#cool">Isolate Cooling Rack</a></article>
+</div></section></main><footer>Kiln Atlas UI · Brajesh Kumar · MIT. Illustrative controls, not equipment or safety readings.</footer>
+<script type="module" src="./src/draft-gate.js"></script><script type="module" src="./src/studio-scenes.js"></script>
+<script type="module">
+const selected=new URLSearchParams(location.search).get('piece');
+const sections=[...document.querySelectorAll('.grid article')];
+const current=sections.find(x=>x.id===selected);
+if(current){document.body.classList.add('isolated');for(const x of sections)x.hidden=x!==current;const a=current.querySelector('a');a.href='./#studio';a.textContent='Back to the studio';document.title=current.querySelector('h3').textContent+' · Kiln Atlas UI';}
+</script></html>
