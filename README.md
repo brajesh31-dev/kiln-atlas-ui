@@ -15,11 +15,22 @@ Six material-driven Web Components inspired by a ceramic workshop. Original artw
 | Glaze Reveal | Moving shutters reveal original oxide patterns. |
 | Cooling Rack | Heat fades through five separate ceramic pieces. |
 
+Each component has an isolated top-level demo and an independent package manifest. The [component index](component-index.json) links every module and guide. The [Custom Elements Manifest](custom-elements.json) and [llms.txt](llms.txt) describe the public API.
+
+Build all six verified package tarballs locally:
+
+```sh
+npm run pack:components
+npm install ./component-dist/brajesh31-dev-kiln-atlas-ui-draft-gate-1.0.0.tgz
+```
+
+The npm-format tarballs and SHA-256 checksums are written to `component-dist/`. They do not establish availability on GitHub Packages or npmjs.com. Use a registry install only after verifying the exact package version there. The umbrella package remains available as a local umbrella tarball and keeps its root and thermal APIs.
+
 Serve the files with a local HTTP server. The module registers the controls without requiring a framework:
 
 ```html
-<script type="module" src="./src/index.js"></script>
+<script type="module" src="./kiln-atlas-ui.js"></script>
 <kiln-draft-gate value="30"></kiln-draft-gate>
 ```
 
-Run `npm test`, `npm run test:browser` (Chrome), and `npm pack --dry-run`. The examples are illustrative UI, not physical equipment or safety controls. All source and artwork are original, MIT, © 2026 Brajesh Kumar. Public npm publication is separate from GitHub release downloads.
+Run `npm test`, `npm run test:browser` (Chrome), `npm run build:pages`, and `npm pack --dry-run`. The examples are illustrative UI, not physical equipment or safety controls. All source and artwork are original, MIT, © 2026 Brajesh Kumar. Public npm publication is separate from GitHub release downloads.
