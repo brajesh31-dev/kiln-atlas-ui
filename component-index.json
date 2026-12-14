@@ -1,0 +1,71 @@
+{
+  "version": 1,
+  "components": [
+    {
+      "slug": "draft-gate",
+      "tag": "kiln-draft-gate",
+      "title": "Draft Gate",
+      "description": "Vent state changes the six-zone heating and cooling profile.",
+      "className": "KilnDraftGate",
+      "module": "draft-gate/index.js",
+      "demo": "draft-gate/",
+      "guide": "draft-gate/README.md",
+      "package": "@brajesh31-dev/kiln-atlas-ui-draft-gate"
+    },
+    {
+      "slug": "throwing-wheel",
+      "tag": "kiln-throwing-wheel",
+      "title": "Throwing Wheel",
+      "description": "Clay ridges and wheel ticks follow speed.",
+      "className": "KilnThrowingWheel",
+      "module": "throwing-wheel/index.js",
+      "demo": "throwing-wheel/",
+      "guide": "throwing-wheel/README.md",
+      "package": "@brajesh31-dev/kiln-atlas-ui-throwing-wheel"
+    },
+    {
+      "slug": "slip-mixer",
+      "tag": "kiln-slip-mixer",
+      "title": "Slip Mixer",
+      "description": "Two streams feed pigment into a shared basin.",
+      "className": "KilnSlipMixer",
+      "module": "slip-mixer/index.js",
+      "demo": "slip-mixer/",
+      "guide": "slip-mixer/README.md",
+      "package": "@brajesh31-dev/kiln-atlas-ui-slip-mixer"
+    },
+    {
+      "slug": "biscuit-shelf",
+      "tag": "kiln-biscuit-shelf",
+      "title": "Biscuit Shelf",
+      "description": "A loaded tray settles at one of five shelf stops.",
+      "className": "KilnBiscuitShelf",
+      "module": "biscuit-shelf/index.js",
+      "demo": "biscuit-shelf/",
+      "guide": "biscuit-shelf/README.md",
+      "package": "@brajesh31-dev/kiln-atlas-ui-biscuit-shelf"
+    },
+    {
+      "slug": "glaze-reveal",
+      "tag": "kiln-glaze-reveal",
+      "title": "Glaze Reveal",
+      "description": "Moving shutters reveal original oxide patterns.",
+      "className": "KilnGlazeReveal",
+      "module": "glaze-reveal/index.js",
+      "demo": "glaze-reveal/",
+      "guide": "glaze-reveal/README.md",
+      "package": "@brajesh31-dev/kiln-atlas-ui-glaze-reveal"
+    },
+    {
+      "slug": "cooling-rack",
+      "tag": "kiln-cooling-rack",
+      "title": "Cooling Rack",
+      "description": "Heat fades through five separate ceramic pieces.",
+      "className": "KilnCoolingRack",
+      "module": "cooling-rack/index.js",
+      "demo": "cooling-rack/",
+      "guide": "cooling-rack/README.md",
+      "package": "@brajesh31-dev/kiln-atlas-ui-cooling-rack"
+    }
+  ]
+}
