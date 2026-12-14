@@ -1,0 +1,27 @@
+# Kiln Atlas UI
+
+> Six MIT-licensed, material-led Web Components by Brajesh Kumar. The examples are illustrative; they are not kiln equipment, temperature readings, or safety controls.
+
+Source update: 1.1.0. A tagged release, GitHub Packages and npmjs.com are separate distribution channels.
+
+## Guides
+
+- [README](./README.md): overview and verified local installation path.
+- [API](./docs/API.md): supported attributes, events, keyboard use and reduced motion.
+- [Design notes](./docs/DESIGN.md): original ceramic art and motion.
+- [Release procedure](./docs/RELEASE.md): verification and registry boundaries.
+- [Component index](./component-index.json): machine-readable paths for all six controls.
+- [Custom Elements Manifest](./custom-elements.json): public tags, attributes and events.
+
+## Isolated components
+
+- [Draft Gate](./draft-gate/): `<kiln-draft-gate>` · [module](./draft-gate/index.js) · [guide](./draft-gate/README.md). Vent state changes the six-zone heating and cooling profile.
+- [Throwing Wheel](./throwing-wheel/): `<kiln-throwing-wheel>` · [module](./throwing-wheel/index.js) · [guide](./throwing-wheel/README.md). Clay ridges and wheel ticks follow speed.
+- [Slip Mixer](./slip-mixer/): `<kiln-slip-mixer>` · [module](./slip-mixer/index.js) · [guide](./slip-mixer/README.md). Two streams feed pigment into a shared basin.
+- [Biscuit Shelf](./biscuit-shelf/): `<kiln-biscuit-shelf>` · [module](./biscuit-shelf/index.js) · [guide](./biscuit-shelf/README.md). A loaded tray settles at one of five shelf stops.
+- [Glaze Reveal](./glaze-reveal/): `<kiln-glaze-reveal>` · [module](./glaze-reveal/index.js) · [guide](./glaze-reveal/README.md). Moving shutters reveal original oxide patterns.
+- [Cooling Rack](./cooling-rack/): `<kiln-cooling-rack>` · [module](./cooling-rack/index.js) · [guide](./cooling-rack/README.md). Heat fades through five separate ceramic pieces.
+
+## Installation
+
+Serve the gallery or a standalone component folder over HTTP. Run `npm run pack:components` to create local tarballs, each installed and checked independently. A package name is not a claim of registry availability.
