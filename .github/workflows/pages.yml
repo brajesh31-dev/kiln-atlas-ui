@@ -22,11 +22,9 @@ jobs:
       - run: npm test
       - run: npm run test:browser
       - run: npm pack --dry-run
+      - run: npm run pack:components
       - if: github.event_name != 'pull_request'
-        run: |
-          mkdir site
-          cp -r index.html gallery.css src assets .nojekyll site/
-          printf '{"commit":"%s"}\n' "$GITHUB_SHA" > site/version.json
+        run: npm run build:pages
       - if: github.event_name != 'pull_request'
         uses: actions/upload-pages-artifact@v4
         with:
@@ -45,3 +43,13 @@ jobs:
     steps:
       - uses: actions/deploy-pages@v4
         id: deploy
+      - name: Verify exact deployed commit and component routes
+        env:
+          PAGE_URL: ${{ steps.deploy.outputs.page_url }}
+        run: |
+          set -euo pipefail
+          base="${PAGE_URL%/}"
+          for p in '' draft-gate/ throwing-wheel/ slip-mixer/ biscuit-shelf/ glaze-reveal/ cooling-rack/ component-index.json custom-elements.json llms.txt llm.txt src/index.js src/thermal-core.js src/draft-gate.js src/studio-scenes.js; do
+            curl --fail --silent --show-error --location --retry 5 "$base/$p" -o /dev/null
+          done
+          curl --fail --silent --show-error --location --retry 5 "$base/version.json?sha=$GITHUB_SHA" | node --input-type=module -e 'import fs from "node:fs"; import assert from "node:assert/strict"; assert.equal(JSON.parse(fs.readFileSync(0,"utf8")).commit,process.env.GITHUB_SHA)'
