@@ -2,6 +2,8 @@
 
 ![Original kiln cutaway with a clay vessel](assets/mark.svg)
 
+[![Live demo](https://img.shields.io/badge/Live-demo-166c72)](https://brajesh31-dev.github.io/kiln-atlas-ui/) [![GitHub release v1.1.0](https://img.shields.io/badge/Release-v1.1.0-356449)](https://github.com/brajesh31-dev/kiln-atlas-ui/releases/tag/v1.1.0) [![MIT license](https://img.shields.io/badge/License-MIT-614b75)](LICENSE) [![GitHub Actions](https://img.shields.io/badge/GitHub-Actions-444b55)](https://github.com/brajesh31-dev/kiln-atlas-ui/actions)
+
 Six material-driven Web Components inspired by a ceramic workshop. Original artwork and motion, no runtime dependencies.
 
 [Live studio](https://brajesh31-dev.github.io/kiln-atlas-ui/) · [Component API](docs/API.md) · [Making of](docs/DESIGN.md) · [Architecture](docs/ARCHITECTURE.md) · [Accessibility](docs/ACCESSIBILITY.md) · [Releases](https://github.com/brajesh31-dev/kiln-atlas-ui/releases)
@@ -15,7 +17,7 @@ Six material-driven Web Components inspired by a ceramic workshop. Original artw
 | Glaze Reveal | Moving shutters reveal original oxide patterns. |
 | Cooling Rack | Heat fades through five separate ceramic pieces. |
 
-Try one independent demo:
+Start with [Throwing Wheel](https://brajesh31-dev.github.io/kiln-atlas-ui/throwing-wheel/) to see how the ridges and tick marks respond to the wheel’s speed. Every studio control also has a standalone demo:
 
 - [draft-gate](https://brajesh31-dev.github.io/kiln-atlas-ui/draft-gate/)
 - [throwing-wheel](https://brajesh31-dev.github.io/kiln-atlas-ui/throwing-wheel/)
