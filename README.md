@@ -4,7 +4,7 @@
 
 Six material-driven Web Components inspired by a ceramic workshop. Original artwork and motion, no runtime dependencies.
 
-[Live studio](https://brajesh31-dev.github.io/kiln-atlas-ui/) · [Component API](docs/API.md) · [Making of](docs/DESIGN.md) · [Releases](https://github.com/brajesh31-dev/kiln-atlas-ui/releases)
+[Live studio](https://brajesh31-dev.github.io/kiln-atlas-ui/) · [Component API](docs/API.md) · [Making of](docs/DESIGN.md) · [Architecture](docs/ARCHITECTURE.md) · [Accessibility](docs/ACCESSIBILITY.md) · [Releases](https://github.com/brajesh31-dev/kiln-atlas-ui/releases)
 
 | Component | Reaction |
 | --- | --- |
@@ -15,18 +15,27 @@ Six material-driven Web Components inspired by a ceramic workshop. Original artw
 | Glaze Reveal | Moving shutters reveal original oxide patterns. |
 | Cooling Rack | Heat fades through five separate ceramic pieces. |
 
+Try one independent demo:
+
+- [draft-gate](https://brajesh31-dev.github.io/kiln-atlas-ui/draft-gate/)
+- [throwing-wheel](https://brajesh31-dev.github.io/kiln-atlas-ui/throwing-wheel/)
+- [slip-mixer](https://brajesh31-dev.github.io/kiln-atlas-ui/slip-mixer/)
+- [biscuit-shelf](https://brajesh31-dev.github.io/kiln-atlas-ui/biscuit-shelf/)
+- [glaze-reveal](https://brajesh31-dev.github.io/kiln-atlas-ui/glaze-reveal/)
+- [cooling-rack](https://brajesh31-dev.github.io/kiln-atlas-ui/cooling-rack/)
+
 Each component has an isolated top-level demo and an independent package manifest. The [component index](component-index.json) links every module and guide. The [Custom Elements Manifest](custom-elements.json) and [llms.txt](llms.txt) describe the public API.
 
 Build all six verified package tarballs locally:
 
 ```sh
 npm run pack:components
-npm install ./component-dist/brajesh31-dev-kiln-atlas-ui-draft-gate-1.0.0.tgz
+npm install --offline ./component-dist/brajesh31-dev-kiln-atlas-ui-draft-gate-1.0.0.tgz
 ```
 
-The npm-format tarballs and SHA-256 checksums are written to `component-dist/`. They do not establish availability on GitHub Packages or npmjs.com. Use a registry install only after verifying the exact package version there. The umbrella package remains available as a local umbrella tarball and keeps its root and thermal APIs.
+Component archive versions are independent of the umbrella version; use the exact filename from `component-dist/SHA256SUMS` rather than substituting the umbrella version. The npm-format tarballs and SHA-256 checksums are written to `component-dist/`. They do not establish availability on GitHub Packages or npmjs.com. Use a registry install only after verifying the exact package version there. The umbrella package remains available as a local umbrella tarball and keeps its root and thermal APIs.
 
-Serve the files with a local HTTP server. The module registers the controls without requiring a framework:
+Serve the repository root with a local HTTP server (for example, `python3 -m http.server 8080`) so isolated demos can reach the shared runtime. The module registers the controls without requiring a framework:
 
 ```html
 <script type="module" src="./kiln-atlas-ui.js"></script>
