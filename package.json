@@ -1,1 +1,50 @@
-{"name":"kiln-atlas-ui","private":true,"type":"module","version":"1.0.0","description":"Material-led ceramic workshop Web Components","author":"Brajesh Kumar","license":"MIT","repository":"github:brajesh31-dev/kiln-atlas-ui","exports":{".":"./src/index.js","./thermal":"./src/thermal-core.js"},"files":["src","assets","docs","README.md","LICENSE","CHANGELOG.md"],"scripts":{"test":"node --test","test:browser":"bash test/browser.sh"}}
+{
+  "name": "kiln-atlas-ui",
+  "private": true,
+  "type": "module",
+  "version": "1.1.0",
+  "description": "Material-led ceramic workshop Web Components",
+  "author": "Brajesh Kumar",
+  "license": "MIT",
+  "repository": "github:brajesh31-dev/kiln-atlas-ui",
+  "exports": {
+    ".": "./kiln-atlas-ui.js",
+    "./thermal": "./shared/thermal-core.js",
+    "./draft-gate": "./draft-gate/index.js",
+    "./throwing-wheel": "./throwing-wheel/index.js",
+    "./slip-mixer": "./slip-mixer/index.js",
+    "./biscuit-shelf": "./biscuit-shelf/index.js",
+    "./glaze-reveal": "./glaze-reveal/index.js",
+    "./cooling-rack": "./cooling-rack/index.js",
+    "./component-index.json": "./component-index.json",
+    "./custom-elements.json": "./custom-elements.json"
+  },
+  "files": [
+    "kiln-atlas-ui.js",
+    "shared",
+    "assets",
+    "docs",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md",
+    "draft-gate",
+    "throwing-wheel",
+    "slip-mixer",
+    "biscuit-shelf",
+    "glaze-reveal",
+    "cooling-rack",
+    "llms.txt",
+    "llm.txt",
+    "component-index.json",
+    "custom-elements.json"
+  ],
+  "scripts": {
+    "test": "npm run check:index && node --test",
+    "test:browser": "bash test/browser.sh",
+    "pack:components": "node tools/pack-components.mjs",
+    "build:index": "node tools/build-index.mjs",
+    "check:index": "node tools/build-index.mjs --check",
+    "build:pages": "npm run check:index && node tools/build-pages.mjs"
+  },
+  "customElements": "custom-elements.json"
+}
