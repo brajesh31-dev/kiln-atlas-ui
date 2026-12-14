@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {equilibrium,stepThermal} from '../src/thermal-core.js';
+import {equilibrium,stepThermal} from '../shared/thermal-core.js';
 test('draft changes the entire profile without reversing the vertical gradient',()=>{
  const open=equilibrium(1),closed=equilibrium(0);
  assert(open.every((v,i)=>v>closed[i]&&(!i||v<open[i-1])));
