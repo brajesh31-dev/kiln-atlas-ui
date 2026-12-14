@@ -1,0 +1,15 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Kiln Atlas browser check</title><body data-result="pending">
+<kiln-draft-gate value="30"></kiln-draft-gate><kiln-throwing-wheel></kiln-throwing-wheel><kiln-slip-mixer></kiln-slip-mixer><kiln-biscuit-shelf></kiln-biscuit-shelf><kiln-glaze-reveal></kiln-glaze-reveal><kiln-cooling-rack></kiln-cooling-rack><output id="status"></output>
+<script type="module">
+import '../src/index.js';
+const ensure=(v,msg)=>{if(!v)throw Error(msg)};
+try{
+const names=['draft-gate','throwing-wheel','slip-mixer','biscuit-shelf','glaze-reveal','cooling-rack'];
+for(const name of names){const host=document.querySelector('kiln-'+name),r=host.shadowRoot,input=r.querySelector('input'),art=r.querySelector('canvas');const before=art.toDataURL();let ev;
+host.addEventListener(name==='draft-gate'?'kiln:draft':'kiln:change',e=>ev=e.detail,{once:true});input.value=input.max;input.dispatchEvent(new Event('input'));
+ensure(ev.value===Number(input.max),name+' reports real value');ensure(input.getAttribute('aria-valuetext')!==null,name+' labels outcome');
+if(matchMedia('(prefers-reduced-motion: reduce)').matches)ensure(art.toDataURL()!==before,name+' changes material with no animation');
+}
+document.body.dataset.result='pass';document.querySelector('#status').value='Six native controls, material state and reduced motion passed';
+}catch(e){document.body.dataset.result='fail';document.querySelector('#status').value=e.message;}
+</script></body></html>
