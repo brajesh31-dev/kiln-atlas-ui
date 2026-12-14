@@ -1,0 +1,285 @@
+{
+  "schemaVersion": "1.0.0",
+  "readme": "",
+  "modules": [
+    {
+      "kind": "javascript-module",
+      "path": "draft-gate/index.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "KilnDraftGate",
+          "description": "Vent state changes the six-zone heating and cooling profile.",
+          "tagName": "kiln-draft-gate",
+          "customElement": true,
+          "attributes": [
+            {
+              "name": "value",
+              "description": "Initial aperture percentage, 0–100; defaults to 30.",
+              "type": {
+                "text": "number"
+              }
+            }
+          ],
+          "events": [
+            {
+              "name": "kiln:draft",
+              "description": "Fires for user input. Value: aperture percentage, 0–100.",
+              "type": {
+                "text": "CustomEvent<{value: number}>"
+              }
+            }
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "kiln-draft-gate",
+          "declaration": {
+            "name": "KilnDraftGate",
+            "module": "draft-gate/index.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "KilnDraftGate",
+          "declaration": {
+            "name": "KilnDraftGate",
+            "module": "draft-gate/index.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "throwing-wheel/index.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "KilnThrowingWheel",
+          "description": "Clay ridges and wheel ticks follow speed.",
+          "tagName": "kiln-throwing-wheel",
+          "customElement": true,
+          "attributes": [],
+          "events": [
+            {
+              "name": "kiln:change",
+              "description": "Fires for user input. Value: shelf index (0–4) or percentage (0–100).",
+              "type": {
+                "text": "CustomEvent<{control: string, value: number}>"
+              }
+            }
+          ]
+        },
+        {
+          "kind": "function",
+          "name": "register",
+          "description": "Idempotently registers this component only."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "kiln-throwing-wheel",
+          "declaration": {
+            "name": "KilnThrowingWheel",
+            "module": "throwing-wheel/index.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "register",
+          "declaration": {
+            "name": "register",
+            "module": "throwing-wheel/index.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "slip-mixer/index.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "KilnSlipMixer",
+          "description": "Two streams feed pigment into a shared basin.",
+          "tagName": "kiln-slip-mixer",
+          "customElement": true,
+          "attributes": [],
+          "events": [
+            {
+              "name": "kiln:change",
+              "description": "Fires for user input. Value: shelf index (0–4) or percentage (0–100).",
+              "type": {
+                "text": "CustomEvent<{control: string, value: number}>"
+              }
+            }
+          ]
+        },
+        {
+          "kind": "function",
+          "name": "register",
+          "description": "Idempotently registers this component only."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "kiln-slip-mixer",
+          "declaration": {
+            "name": "KilnSlipMixer",
+            "module": "slip-mixer/index.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "register",
+          "declaration": {
+            "name": "register",
+            "module": "slip-mixer/index.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "biscuit-shelf/index.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "KilnBiscuitShelf",
+          "description": "A loaded tray settles at one of five shelf stops.",
+          "tagName": "kiln-biscuit-shelf",
+          "customElement": true,
+          "attributes": [],
+          "events": [
+            {
+              "name": "kiln:change",
+              "description": "Fires for user input. Value: shelf index (0–4) or percentage (0–100).",
+              "type": {
+                "text": "CustomEvent<{control: string, value: number}>"
+              }
+            }
+          ]
+        },
+        {
+          "kind": "function",
+          "name": "register",
+          "description": "Idempotently registers this component only."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "kiln-biscuit-shelf",
+          "declaration": {
+            "name": "KilnBiscuitShelf",
+            "module": "biscuit-shelf/index.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "register",
+          "declaration": {
+            "name": "register",
+            "module": "biscuit-shelf/index.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "glaze-reveal/index.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "KilnGlazeReveal",
+          "description": "Moving shutters reveal original oxide patterns.",
+          "tagName": "kiln-glaze-reveal",
+          "customElement": true,
+          "attributes": [],
+          "events": [
+            {
+              "name": "kiln:change",
+              "description": "Fires for user input. Value: shelf index (0–4) or percentage (0–100).",
+              "type": {
+                "text": "CustomEvent<{control: string, value: number}>"
+              }
+            }
+          ]
+        },
+        {
+          "kind": "function",
+          "name": "register",
+          "description": "Idempotently registers this component only."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "kiln-glaze-reveal",
+          "declaration": {
+            "name": "KilnGlazeReveal",
+            "module": "glaze-reveal/index.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "register",
+          "declaration": {
+            "name": "register",
+            "module": "glaze-reveal/index.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "cooling-rack/index.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "KilnCoolingRack",
+          "description": "Heat fades through five separate ceramic pieces.",
+          "tagName": "kiln-cooling-rack",
+          "customElement": true,
+          "attributes": [],
+          "events": [
+            {
+              "name": "kiln:change",
+              "description": "Fires for user input. Value: shelf index (0–4) or percentage (0–100).",
+              "type": {
+                "text": "CustomEvent<{control: string, value: number}>"
+              }
+            }
+          ]
+        },
+        {
+          "kind": "function",
+          "name": "register",
+          "description": "Idempotently registers this component only."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "kiln-cooling-rack",
+          "declaration": {
+            "name": "KilnCoolingRack",
+            "module": "cooling-rack/index.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "register",
+          "declaration": {
+            "name": "register",
+            "module": "cooling-rack/index.js"
+          }
+        }
+      ]
+    }
+  ]
+}
