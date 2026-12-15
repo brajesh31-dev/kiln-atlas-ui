@@ -4,18 +4,50 @@ import {readFile} from 'node:fs/promises';
 import {spawnSync} from 'node:child_process';
 const root=new URL('../',import.meta.url);
 const manifest=JSON.parse(await readFile(new URL('component-index.json',root),'utf8'));
+// This program is fixed. Manifest strings travel only as data arguments.
+const checkRegistration = `
+  import assert from 'node:assert/strict';
+  const [entry, expectedJSON, mode] = process.argv.slice(1);
+  const tags = new Map();
+  globalThis.customElements = {
+    get: (tag) => tags.get(tag),
+    define: (tag, value) => { assert(!tags.has(tag)); tags.set(tag, value); },
+  };
+  const module = await import(entry);
+  if (mode === 'umbrella') {
+    for (const name of ['KilnDraftGate', 'equilibrium', 'stepThermal', 'registerStudio']) {
+      assert.equal(typeof module[name], 'function');
+    }
+    module.registerStudio();
+  }
+  assert.deepEqual([...tags.keys()].sort(), JSON.parse(expectedJSON));
+`;
+
+function runRegistrationCheck(entry, expected, mode) {
+  return spawnSync(process.execPath, [
+    '--input-type=module', '--eval', checkRegistration, '--',
+    entry, JSON.stringify([...expected].sort()), mode,
+  ], {encoding:'utf8'});
+}
+
 test('isolated component entries resolve and register exactly their own tag',()=>{
+  const names = ['biscuit-shelf', 'cooling-rack', 'draft-gate',
+    'glaze-reveal', 'slip-mixer', 'throwing-wheel'];
+  assert.deepEqual(manifest.components.map(({slug})=>slug).sort(), names);
   for(const c of manifest.components){
-    const source=new URL(c.module,root).href;
-    const run=spawnSync(process.execPath,['--input-type=module','--eval',`import assert from 'node:assert/strict';const tags=new Map();globalThis.customElements={get:k=>tags.get(k),define:(k,v)=>{assert(!tags.has(k));tags.set(k,v)}};await import(${JSON.stringify(source)});assert.deepEqual([...tags.keys()],[${JSON.stringify(c.tag)}]);`],{encoding:'utf8'});
-    assert.equal(run.status,0,c.slug+' '+run.stderr);
+    const module = `./${c.slug}/index.js`;
+    assert.equal(c.module.replace(/^\.\//, ''), module.slice(2));
+    assert.equal(c.tag, `kiln-${c.slug}`);
+    const source = new URL(module, root).href;
+    const run = runRegistrationCheck(source, [c.tag], 'single');
+    assert.equal(run.status, 0, c.slug+' '+run.stderr);
   }
 });
 test('umbrella remains a six-component entry and preserves its exports',()=>{
-  const src=new URL('kiln-atlas-ui.js',root).href;
-  const tags=manifest.components.map(c=>c.tag).sort();
-  const run=spawnSync(process.execPath,['--input-type=module','--eval',`import assert from 'node:assert/strict';const tags=new Map();globalThis.customElements={get:k=>tags.get(k),define:(k,v)=>{assert(!tags.has(k));tags.set(k,v)}};const m=await import(${JSON.stringify(src)});for(const name of ['KilnDraftGate','equilibrium','stepThermal','registerStudio'])assert.equal(typeof m[name],'function');m.registerStudio();assert.deepEqual([...tags.keys()].sort(),${JSON.stringify(tags)});`],{encoding:'utf8'});
-  assert.equal(run.status,0,run.stderr);
+  const src = new URL('kiln-atlas-ui.js', root).href;
+  const tags = manifest.components.map(({tag})=>tag);
+  const run = runRegistrationCheck(src, tags, 'umbrella');
+  assert.equal(run.status, 0, run.stderr);
 });
 test('material spring is finite and settles',async()=>{
   const {settle}=await import('../shared/studio-core.js');
