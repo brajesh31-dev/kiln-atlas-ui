@@ -1,0 +1,25 @@
+name: Component or documentation problem
+description: Report a reproducible issue in a control, its package, or its guide
+title: "[Kiln Atlas]: "
+body:
+  - type: input
+    id: location
+    attributes:
+      label: Component, release or commit, and page
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Steps and expected versus observed result
+      description: Include input method and browser. If motion or focus is involved, state whether reduced motion or another display preference was enabled.
+    validations:
+      required: true
+  - type: textarea
+    id: artifact
+    attributes:
+      label: Install or archive details, if applicable
+      description: Include the exact package or filename, version, registry, and a redacted error.
+  - type: markdown
+    attributes:
+      value: Use a fictional example and do not attach credentials, private application recordings, or hardware equipment data.
