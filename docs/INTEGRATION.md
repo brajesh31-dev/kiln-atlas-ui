@@ -19,9 +19,9 @@ Save this example at the repository root and serve it over HTTP. Biscuit Shelf s
 
 ```html
 <form id="studio">
-  <kiln-biscuit-shelf value="2"></kiln-biscuit-shelf>
-  <input type="hidden" name="shelf" value="3">
-  <output id="shelf-choice">Selected shelf: 3 of 5</output>
+  <kiln-biscuit-shelf></kiln-biscuit-shelf>
+  <input type="hidden" name="shelf" value="1">
+  <output id="shelf-choice">Selected shelf: 1 of 5</output>
   <button type="submit">Use this shelf</button>
 </form>
 
@@ -47,7 +47,7 @@ Save this example at the repository root and serve it over HTTP. Biscuit Shelf s
 </script>
 ```
 
-Mount the widget with an initial value from the host. If your app needs a programmatic reset or externally controlled values, check the component source and public API before assuming writing an attribute will update an already-connected instance. Use a fresh mount when appropriate, and restore focus deliberately. The example has no backend or persistent storage.
+The released Biscuit Shelf starts at index 0 (shelf 1) and does not expose a public value setter. The initial form value matches that default. If the app needs the user to edit a previously saved choice or reset to a different choice, use a controlled native select or range instead of writing to the component’s shadow tree. The example has no backend or persistent storage.
 
 ```mermaid
 flowchart LR
